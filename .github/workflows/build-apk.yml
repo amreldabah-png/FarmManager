@@ -22,7 +22,25 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      
       - name: فك ضغط المشروع
+        run: |
+          mkdir -p project
+          ZIP_FILE=$(find . -type f -iname '*.zip' -not -path './.git/*' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "لم يتم العثور على ملف ZIP"
+            find . -maxdepth 4 -type f
+            exit 1
+          fi
+          echo "تم العثور على الملف: $ZIP_FILE"
+          unzip -q "$ZIP_FILE" -d project
+          PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n 1)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "ملف settings.gradle غير موجود"
+            exit 1
+          fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
         run: |
           mkdir -p project
           ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
