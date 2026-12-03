@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b45">
+<title>إدارة وتغذية المزرعة</title>
+<style>
+:root{--green:#245b45;--pale:#eaf3ed;--ink:#1e2b24;--muted:#66736b;--line:#dce5de;--bg:#f5f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.55}
+header{background:var(--green);color:white;padding:18px 16px}header h1{font-size:21px;margin:0 0 4px}header p{margin:0;font-size:13px;opacity:.9}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{white-space:nowrap;border:0;background:#edf2ee;color:var(--green);padding:10px 13px;border-radius:10px;font-weight:bold}
+nav button.active{background:var(--green);color:white}
+main{max-width:850px;margin:auto;padding:14px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 13px;box-shadow:0 2px 8px #193c1f08}
+h2{font-size:18px;margin:0 0 10px;color:var(--green)}h3{font-size:15px;margin:12px 0 7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+input,select{width:100%;padding:10px;border:1px solid #cbd8ce;border-radius:9px;background:white;font:inherit;font-size:14px;min-width:0}
+button.primary{background:var(--green);color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;margin-top:10px}
+button.secondary{background:var(--pale);color:var(--green);border:0;border-radius:8px;padding:8px 10px}
+button.danger{background:#fff0ee;color:#a33124;border:0;border-radius:8px;padding:7px 9px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.stat{background:var(--pale);padding:10px;border-radius:10px}.stat b{display:block;font-size:19px;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
+.notice{background:#fff8e7;border:1px solid #f0dfb6;padding:10px;border-radius:10px;font-size:12px}
+.rowitem{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}header h1{font-size:19px}}
+</style></head>
+<body>
+<header><h1>🌾 إدارة وتغذية المزرعة</h1><p>نسخة أولى تجريبية تعمل على جهازك دون إنترنت</p></header>
+<nav>
+<button class="active" data-tab="home">الرئيسية</button><button data-tab="feeds">مواد العلف</button><button data-tab="mix">تركيب الخلطة</button><button data-tab="needs">احتياجات الحيوان</button><button data-tab="herd">إدارة القطيع</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="card"><h2>أهلاً بك في برنامج المزرعة</h2><p>النسخة الأولى تجمع قاعدة خامات قابلة للتعديل، وحساب خلطة بالأوزان، وتسجيل احتياجات الحيوان والقطيع.</p>
+<div class="grid"><div class="stat"><b id="feedCount">0</b><span>خامة مسجلة</span></div><div class="stat"><b id="animalCount">0</b><span>حيوان مسجل</span></div></div></div>
+<div class="card"><h3>ابدأ من هنا</h3><ol><li>أدخل خاماتك وأسعارها وتحليلها في «مواد العلف».</li><li>كوّن خلطة في «تركيب الخلطة» وحدد كميات الخامات.</li><li>سجل وزن الحيوان وإنتاجه واحتياجاته في «احتياجات الحيوان».</li><li>أضف الحيوانات وتابع بياناتها في «إدارة القطيع».</li></ol></div>
+<div class="notice">تنبيه: هذه نسخة أولى للحسابات والتسجيل. حساب الاحتياجات الآلي والتحسين الرياضي لأقل تكلفة، مع حدود الأمان لكل خامة، يحتاجان استكمال قاعدة علمية موثقة ومراجعة مختص تغذية قبل الاعتماد على النتائج ميدانيًا.</div>
+</section>
+<section id="feeds" class="panel">
+<div class="card"><h2>قاعدة مواد العلف</h2><p class="muted">يمكنك إضافة أي مادة علفية. أدخل القيم من تحليل معمل أو بطاقة موثوقة، ولا تترك التقديري كأنه تحليل مؤكد.</p>
+<div class="grid">
+<div><label>اسم المادة</label><input id="fName" placeholder="مثال: ذرة صفراء"></div>
+<div><label>السعر (جنيه/كجم)</label><input id="fPrice" type="number" min="0" step=".01" placeholder="16.5"></div>
+<div><label>بروتين خام %</label><input id="fCP" type="number" min="0" max="100" step=".1" placeholder="9"></div>
+<div><label>طاقة ME (ميجاجول/كجم)</label><input id="fME" type="number" min="0" step=".1" placeholder="13"></div>
+<div><label>ألياف NDF %</label><input id="fNDF" type="number" min="0" max="100" step=".1" placeholder="9"></div>
+<div><label>مادة جافة %</label><input id="fDM" type="number" min="0" max="100" step=".1" placeholder="90"></div>
+<div><label>كالسيوم %</label><input id="fCa" type="number" min="0" max="100" step=".01" placeholder="0.03"></div>
+<div><label>فوسفور %</label><input id="fP" type="number" min="0" max="100" step=".01" placeholder="0.3"></div>
+<div><label>الحد الأقصى في الخلطة % (اختياري)</label><input id="fMax" type="number" min="0" max="100" step=".1" placeholder="اتركه فارغًا إذا غير معروف"></div>
+<div><label>مصدر البيانات</label><select id="fSource"><option>قيمة تقديرية</option><option>تحليل معمل</option><option>بطاقة المورد</option></select></div>
+</div><button class="primary" onclick="addFeed()">＋ حفظ المادة</button></div>
+<div class="card"><h3>المواد المسجلة</h3><div id="feedList"></div></div>
+</section>
+<section id="mix" class="panel">
+<div class="card"><h2>تركيب خلطة علف</h2><div class="grid">
+<div><label>اسم الخلطة</label><input id="mixName" value="خلطة جديدة"></div><div><label>وزن الخلطة المطلوب (كجم)</label><input id="mixTotal" type="number" value="250" min=".1"></div>
+</div><h3>أضف الخامات والكميات</h3><div class="grid"><div><label>المادة</label><select id="mixFeed"></select></div><div><label>الكمية (كجم)</label><input id="mixQty" type="number" min="0" step=".1" placeholder="مثال: 50"></div></div><button class="primary" onclick="addMixItem()">إضافة للخلطة</button><div id="mixRows"></div><button class="secondary" onclick="calcMix()">احسب الخلطة</button><div id="mixResult"></div></div>
+<div class="notice">الحساب الحالي يجمع العناصر الغذائية والتكلفة من القيم المدخلة. لا يختار تلقائيًا أقل تكلفة بعد؛ سنضيف محرك التحسين بعد تثبيت قواعد الاحتياجات والحدود الآمنة لكل نوع حيوان.</div>
+</section>
+<section id="needs" class="panel">
+<div class="card"><h2>تقدير احتياجات الحيوان</h2><p class="muted">أدخل الاحتياجات المستهدفة من مصدر تغذية موثوق أو أخصائي؛ هذه الشاشة تحفظها وتقارنها بالخلطة، ولا تستنتجها تلقائيًا في هذه النسخة.</p>
+<div class="grid">
+<div><label>النوع</label><select id="nSpecies"><option>بقرة حلاب</option><option>جاموسة حلاب</option><option>عجل تسمين</option><option>عجل نامي</option><option>غنم</option><option>ماعز</option><option>جمل</option><option>حصان</option><option>دواجن</option><option>أخرى</option></select></div>
+<div><label>الوزن الحي (كجم)</label><input id="nWeight" type="number" placeholder="500"></div>
+<div><label>إنتاج اللبن (كجم/يوم إن وجد)</label><input id="nMilk" type="number" placeholder="10"></div>
+<div><label>مرحلة الإنتاج</label><select id="nStage"><option>حلاب</option><option>جاف</option><option>حمل</option><option>نمو</option><option>تسمين</option><option>صيانة</option></select></div>
+<div><label>المادة الجافة المطلوبة (كجم/يوم)</label><input id="nDM" type="number" step=".1"></div>
+<div><label>البروتين المطلوب (كجم/يوم)</label><input id="nCP" type="number" step=".01"></div>
+<div><label>الطاقة ME المطلوبة (ميجاجول/يوم)</label><input id="nME" type="number" step=".1"></div>
+<div><label>الألياف NDF المستهدفة (كجم/يوم)</label><input id="nNDF" type="number" step=".1"></div>
+</div><button class="primary" onclick="saveNeed()">حفظ بطاقة الاحتياجات</button><div id="needResult"></div></div>
+</section>
+<section id="herd" class="panel">
+<div class="card"><h2>إدارة القطيع</h2><div class="grid">
+<div><label>رقم/اسم الحيوان</label><input id="aName" placeholder="مثال: بقرة 1"></div>
+<div><label>النوع</label><select id="aSpecies"><option>بقرة</option><option>جاموسة</option><option>عجل</option><option>عجلة</option><option>خروف</option><option>ماعز</option><option>جمل</option><option>حصان</option><option>دواجن</option><option>أخرى</option></select></div>
+<div><label>الوزن (كجم)</label><input id="aWeight" type="number"></div><div><label>إنتاج اللبن (كجم/يوم)</label><input id="aMilk" type="number" value="0"></div>
+<div><label>الحالة</label><select id="aStatus"><option>حلاب</option><option>عشار</option><option>جاف</option><option>تسمين</option><option>نامي</option><option>أخرى</option></select></div>
+<div><label>تاريخ الولادة/الشراء (اختياري)</label><input id="aDate" type="date"></div>
+</div><button class="primary" onclick="addAnimal()">＋ تسجيل الحيوان</button></div><div class="card"><h3>سجل الحيوانات</h3><div id="animalList"></div></div>
+</section>
+</main><footer><button class="secondary" onclick="backup()">⬇ تصدير نسخة احتياطية لبيانات الخامات والقطيع</button><p>البيانات محفوظة محليًا على نفس المتصفح والجهاز. صدّر نسخة احتياطية بانتظام.</p></footer>
+<script>
+const $=id=>document.getElementById(id);
+let feeds=JSON.parse(localStorage.getItem('farm_feeds')||'[]'), animals=JSON.parse(localStorage.getItem('farm_animals')||'[]'), mix=[];
+function persist(){localStorage.setItem('farm_feeds',JSON.stringify(feeds));localStorage.setItem('farm_animals',JSON.stringify(animals));render()}
+function num(id){return parseFloat($(id).value)||0}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function addFeed(){let name=$('fName').value.trim();if(!name)return alert('اكتب اسم المادة');feeds.push({id:Date.now(),name,price:num('fPrice'),cp:num('fCP'),me:num('fME'),ndf:num('fNDF'),dm:num('fDM'),ca:num('fCa'),p:num('fP'),max:$('fMax').value===''?null:num('fMax'),source:$('fSource').value});['fName','fPrice','fCP','fME','fNDF','fDM','fCa','fP','fMax'].forEach(x=>$(x).value='');persist()}
+function delFeed(id){if(confirm('حذف المادة؟')){feeds=feeds.filter(x=>x.id!==id);persist()}}
+function addMixItem(){let f=feeds.find(x=>x.id==$('mixFeed').value),q=num('mixQty');if(!f||q<=0)return alert('اختر مادة وأدخل كمية صحيحة');mix.push({id:f.id,name:f.name,qty:q});$('mixQty').value='';renderMix()}
+function removeMix(i){mix.splice(i,1);renderMix()}
+function calcMix(){let total=mix.reduce((s,x)=>s+x.qty,0),target=num('mixTotal');if(!mix.length)return alert('أضف خامة واحدة على الأقل');let cp=0,me=0,ndf=0,dm=0,cost=0;mix.forEach(x=>{let f=feeds.find(y=>y.id===x.id);if(f){cp+=x.qty*f.cp/100;me+=x.qty*f.me;ndf+=x.qty*f.ndf/100;dm+=x.qty*f.dm/100;cost+=x.qty*f.price}});let pct=(v)=>total?100*v/total:0;$('mixResult').innerHTML=`<div class="grid" style="margin-top:12px"><div class="stat"><b>${total.toFixed(1)} كجم</b>إجمالي الكميات</div><div class="stat"><b>${target?((total-target).toFixed(1)):'—'} كجم</b>الفرق عن الوزن المطلوب</div><div class="stat"><b>${pct(cp).toFixed(2)}%</b>البروتين في الخلطة كما هي مقدمة</div><div class="stat"><b>${cost.toFixed(2)} ج</b>تكلفة الخامات</div><div class="stat"><b>${(total?dm/total*100:0).toFixed(1)}%</b>المادة الجافة</div><div class="stat"><b>${(total?me/total:0).toFixed(2)}</b>ميجاجول ME/كجم</div></div><p>الألياف NDF: ${pct(ndf).toFixed(2)}% من الخلطة — تكلفة الكيلو: ${(total?cost/total:0).toFixed(2)} جنيه.</p>${Math.abs(total-target)>.05?'<p class="notice">تنبيه: مجموع الكميات لا يساوي وزن الخلطة المطلوب.</p>':''}`;}
+function renderMix(){$('mixRows').innerHTML=mix.map((x,i)=>`<div class="rowitem"><span>${x.name} — ${x.qty} كجم</span><button class="danger" onclick="removeMix(${i})">حذف</button></div>`).join('')}
+function saveNeed(){let obj={species:$('nSpecies').value,weight:num('nWeight'),milk:num('nMilk'),stage:$('nStage').value,dm:num('nDM'),cp:num('nCP'),me:num('nME'),ndf:num('nNDF')};$('needResult').innerHTML=`<div class="notice">تم حفظ بطاقة الاحتياجات لهذه الجلسة: ${obj.species}، وزن ${obj.weight} كجم، مرحلة ${obj.stage}. القيم اليومية المدخلة: مادة جافة ${obj.dm} كجم، بروتين ${obj.cp} كجم، طاقة ${obj.me} ميجاجول، NDF ${obj.ndf} كجم. احتفظ بنسخة احتياطية عند إغلاق المتصفح.</div>`}
+function addAnimal(){let name=$('aName').value.trim();if(!name)return alert('أدخل اسم أو رقم الحيوان');animals.push({id:Date.now(),name,species:$('aSpecies').value,weight:num('aWeight'),milk:num('aMilk'),status:$('aStatus').value,date:$('aDate').value});$('aName').value='';persist()}
+function delAnimal(id){if(confirm('حذف الحيوان؟')){animals=animals.filter(x=>x.id!==id);persist()}}
+function render(){ $('feedCount').textContent=feeds.length;$('animalCount').textContent=animals.length;$('feedList').innerHTML=feeds.length?feeds.map(f=>`<div class="rowitem"><div><b>${f.name}</b><div class="muted">${f.price} ج/كجم · CP ${f.cp}% · ME ${f.me} · DM ${f.dm}% · ${f.source}</div></div><button class="danger" onclick="delFeed(${f.id})">حذف</button></div>`).join(''):'<p class="muted">لم تُسجل خامات بعد.</p>';$('mixFeed').innerHTML=feeds.map(f=>`<option value="${f.id}">${f.name}</option>`).join('');$('animalList').innerHTML=animals.length?animals.map(a=>`<div class="rowitem"><div><b>${a.name}</b><div class="muted">${a.species} · ${a.weight} كجم · لبن ${a.milk} كجم/يوم · ${a.status}</div></div><button class="danger" onclick="delAnimal(${a.id})">حذف</button></div>`).join(''):'<p class="muted">لم يتم تسجيل حيوانات بعد.</p>'}
+function backup(){let data={feeds,animals};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نسخة-احتياطية-المزرعة.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
